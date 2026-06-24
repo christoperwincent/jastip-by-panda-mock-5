@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Keranjang — Jastip by Panda</title>
+<link rel="icon" href="assets/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="navbar">
+  <div class="brand">
+    <img src="assets/logo.jpg" alt="Logo Jastip by Panda">
+    <span>jastip by panda</span>
+  </div>
+  <a class="back-link" href="index.html">← kembali</a>
+</header>
+
+<section class="page-header">
+  <span style="font-size: 28px;">🛒</span>
+  <h1>keranjangmu</h1>
+  <p>cek lagi barang yang sudah dipilih sebelum kirim ke kami ya.</p>
+</section>
+
+<section class="cart-section" id="cart-section">
+  <!-- Populated by JS -->
+</section>
+
+<footer class="site-footer">
+  <p class="wa-footer">💬 ada pertanyaan? chat 0895-0840-6204</p>
+</footer>
+
+<script src="assets/cart.js"></script>
+<script>
+const ICONS = {
+  bed: '🛏️', room: '🏠', laundry: '👕', sink: '🚰', toilet: '🚽'
+};
+
+let kursRMB = 2645;
+
+async function ambilKurs() {
+  try {
+    const res = await fetch('https://open.er-api.com/v6/latest/CNY');
+    const data = await res.json();
+    if (data.result === 'success' && data.rates && data.rates.IDR) {
+      kursRMB = data.rates.IDR;
+    }
+  } catch (e) {
+    // keep fallback rate
+  }
+  renderCart();
+}
+
+function renderCart() {
+  const cart = getCart();
+  const items = Object.entries(cart);
+  const section = document.getElementById('cart-section');
+
+  if (items.length === 0) {
+    section.innerHTML = `
+      <div class="cart-empty">
+        <div style="font-size: 48px; margin-bottom: 16px;">🛒</div>
+        <p>keranjangmu masih kosong nih.<br>yuk pilih barang dulu dari katalog!</p>
+        <a class="btn btn-primary" href="index.html">lihat katalog</a>
+      </div>`;
+    return;
+  }
+
+  let html = '';
+  let totalRMB = 0;
+
+  items.forEach(([id, item]) => {
+    const subtotal = item.priceRMB * item.qty;
+    totalRMB += subtotal;
+    const icon = ICONS[item.category] || '📦';
+    html += `
+      <div class="cart-item">
+        <div class="cart-item-icon"><span style="font-size: 20px;">${icon}</span></div>
+        <div class="cart-item-info">
+          <h4>${item.name}</h4>
+          <p class="cart-item-price">¥${item.priceRMB} / item</p>
+        </div>
+        <div class="qty-control">
+          <button onclick="changeQty('${id}', ${item.qty - 1})" aria-label="Kurangi">−</button>
+          <span>${item.qty}</span>
+          <button onclick="changeQty('${id}', ${item.qty + 1})" aria-label="Tambah">+</button>
+        </div>
+        <button class="remove-btn" onclick="removeItem('${id}')" aria-label="Hapus">🗑️</button>
+      </div>`;
+  });
+
+  const totalIDR = totalRMB * kursRMB;
+
+  html += `
+    <div class="cart-summary">
+      <div class="summary-row">
+        <span>Subtotal barang</span>
+        <span>¥${totalRMB.toFixed(0)}</span>
+      </div>
+      <div class="summary-row">
+        <span>Estimasi dalam Rupiah</span>
+        <span>Rp ${Math.round(totalIDR).toLocaleString('id-ID')}</span>
+      </div>
+      <div class="summary-total">
+        <span>Total</span>
+        <span>¥${totalRMB.toFixed(0)}</span>
+      </div>
+      <p class="note">belum termasuk ongkir & service fee — akan diinfokan via WhatsApp · kurs estimasi 1 RMB = Rp ${Math.round(kursRMB).toLocaleString('id-ID')}</p>
+    </div>
+    <button class="btn btn-orange btn-block" style="margin-top:18px; padding: 14px;" onclick="submitCartToWhatsApp(kursRMB)">
+      📲 kirim pesanan ke WhatsApp
+    </button>`;
+
+  section.innerHTML = html;
+}
+
+function changeQty(id, newQty) {
+  setQty(id, newQty);
+  renderCart();
+}
+
+function removeItem(id) {
+  removeFromCart(id);
+  renderCart();
+}
+
+ambilKurs();
+</script>
+</body>
+</html>

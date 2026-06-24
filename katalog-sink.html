@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sink Items — Jastip by Panda</title>
+<link rel="icon" href="assets/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="navbar">
+  <div class="brand">
+    <img src="assets/logo.jpg" alt="Logo Jastip by Panda">
+    <span>jastip by panda</span>
+  </div>
+  <a class="back-link" href="index.html">← kembali</a>
+</header>
+
+<section class="page-header">
+  <span style="font-size: 28px;">🚰</span>
+  <h1>Sink Items</h1>
+  <p>Perlengkapan wastafel dan cuci tangan sehari-hari.</p>
+</section>
+
+<section class="product-section">
+  <div class="product-grid">
+    <div class="product-card">
+      <div class="product-photo"><span style="font-size: 36px;">🧼</span></div>
+      <div class="product-body">
+        <h3>Sabun cuci tangan</h3>
+        <p class="desc">Sabun cair untuk cuci tangan harian</p>
+        <p class="price">¥10</p>
+        <button class="btn btn-primary btn-sm btn-block" onclick="addToCart('sink-01', 'Sabun cuci tangan', 10, 'sink')">
+          + tambah ke keranjang
+        </button>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-photo"><span style="font-size: 36px;">🥤</span></div>
+      <div class="product-body">
+        <h3>Rak gelas sikat gigi</h3>
+        <p class="desc">Rak penyimpanan sikat gigi & gelas kumur</p>
+        <p class="price">¥16</p>
+        <button class="btn btn-primary btn-sm btn-block" onclick="addToCart('sink-02', 'Rak gelas sikat gigi', 16, 'sink')">
+          + tambah ke keranjang
+        </button>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-photo"><span style="font-size: 36px;">🧽</span></div>
+      <div class="product-body">
+        <h3>Tempat sabun</h3>
+        <p class="desc">Tempat sabun batang anti licin</p>
+        <p class="price">¥8</p>
+        <button class="btn btn-primary btn-sm btn-block" onclick="addToCart('sink-03', 'Tempat sabun', 8, 'sink')">
+          + tambah ke keranjang
+        </button>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-photo"><span style="font-size: 36px;">🤲</span></div>
+      <div class="product-body">
+        <h3>Handuk tangan kecil</h3>
+        <p class="desc">Handuk cepat kering untuk wastafel</p>
+        <p class="price">¥12</p>
+        <button class="btn btn-primary btn-sm btn-block" onclick="addToCart('sink-04', 'Handuk tangan kecil', 12, 'sink')">
+          + tambah ke keranjang
+        </button>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-photo"><span style="font-size: 36px;">🪞</span></div>
+      <div class="product-body">
+        <h3>Cermin wastafel kecil</h3>
+        <p class="desc">Cermin tempel praktis area wastafel</p>
+        <p class="price">¥18</p>
+        <button class="btn btn-primary btn-sm btn-block" onclick="addToCart('sink-05', 'Cermin wastafel kecil', 18, 'sink')">
+          + tambah ke keranjang
+        </button>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-photo"><span style="font-size: 36px;">🚿</span></div>
+      <div class="product-body">
+        <h3>Saringan wastafel</h3>
+        <p class="desc">Saringan anti tersumbat untuk wastafel</p>
+        <p class="price">¥6</p>
+        <button class="btn btn-primary btn-sm btn-block" onclick="addToCart('sink-06', 'Saringan wastafel', 6, 'sink')">
+          + tambah ke keranjang
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <p>gak nemu yang kamu cari? kirim aja link produknya, kita carikan</p>
+  <a class="btn btn-outline" href="https://wa.me/6289508406204?text=Halo%2C%20saya%20mau%20cari%20barang%20lain" target="_blank" rel="noopener">
+    chat sekarang
+  </a>
+</footer>
+
+<a href="keranjang.html" class="cart-fab" aria-label="Lihat keranjang">
+  <span style="font-size: 22px;">🛒</span>
+  <span class="cart-badge" id="cart-badge">0</span>
+</a>
+
+<script src="assets/cart.js"></script>
+</body>
+</html>
